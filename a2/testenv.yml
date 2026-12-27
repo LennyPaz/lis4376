@@ -104,7 +104,7 @@ dependencies:
   - nbconvert-core=7.16.6=py39haa95532_0
   - nbformat=5.10.4=py39haa95532_0
   - nest-asyncio=1.6.0=py39haa95532_0
-  - nltk=3.9.2
+  - nltk=3.9.2=py39ha55a155_0
   - notebook-shim=0.2.4=py39haa95532_0
   - numexpr=2.10.1=py39h4cd664f_0
   - numpy=2.0.2=py39h055cbcc_0
@@ -167,7 +167,7 @@ dependencies:
   - sqlite=3.51.1=hda9a48d_0
   - sqlparse=0.5.2=py39haa95532_0
   - stack_data=0.6.3=py39haa95532_0
-  - statsmodels=0.14.5
+  - statsmodels=0.14.5=py39hf9130e5_0
   - tbb=2021.8.0=h59b6b97_0
   - terminado=0.18.1=py39haa95532_0
   - threadpoolctl=3.5.0=py39h9909e9c_0
