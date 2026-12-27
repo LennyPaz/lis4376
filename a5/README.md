@@ -37,7 +37,7 @@ This assignment demonstrates **predictive analysis using multiple linear regress
 2. **Data Cleaning** - Rename length columns for clarity (VerticalLength, DiagonalLength, CrossLength)
 3. **Correlation Analysis** - Identify relationships using `.corr()`, pairplots, and heatmaps
 4. **Feature Selection** - Focus on Bream species with Height, Width, and VerticalLength as predictors
-5. **Train/Test Split** - Split data 80/20 for training and testing
+5. **Train/Test Split** - Split data 75/25 for training and testing
 6. **Model Fitting** - Train a LinearRegression model using scikit-learn
 7. **Evaluation** - Compare R2 scores for training and testing sets
 8. **Residual Analysis** - Plot residuals with KDE to assess model fit
@@ -46,7 +46,7 @@ This assignment demonstrates **predictive analysis using multiple linear regress
 
 - Multiple linear regression with multiple independent variables
 - Seaborn visualizations: `pairplot()`, `heatmap()`, `color_palette()`, `displot()`
-- Train/test split with `train_test_split()` (random_state=42)
+- Train/test split with `train_test_split()` (random_state=100)
 - Linear regression with scikit-learn (`LinearRegression`, `fit`, `predict`, `score`)
 - Residual analysis with KDE (Kernel Density Estimate) plot
 
