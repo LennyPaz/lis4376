@@ -7,108 +7,139 @@ def get_requirements():
     print()
     print("Program Requirements:")
     print("Developer: Lenny Paz")
-    print()
     print("1. Sets (Python data structure): mutable, heterogeneous, unordered sequence of elements, CANNOT contain duplicate values.")
-    print('2. Note: "True" and integer 1 are considered duplicates in sets, as are "False" and integer 0.')
-    print('3. Since sets mutable/changeable, they "cannot" contain other mutable items like list, set, or dictionary.')
-    print("4. Note: Since sets cannot contain duplicates, duplicates entered will only store first copy.")
+    print("2. Sets are mutable/changeable--that is, can insert, update, delete.")
+    print("3. While sets are mutable/changeable, they *cannot* contain other mutable items like list, set, or dictionary--")
+    print("\tthat is, elements contained in set must be immutable.")
+    print("4. Also, since sets are unordered, CANNOT use indexing (or, slicing) to access, update, or delete elements.")
     print("5. Two methods to create sets:")
-    print('   a. Create a set using "set()" function: set1 = set()')
-    print('   b. Create a set using curly braces "{}": set1 = {"value1", "value2"}, can also convert a list or tuple to set.')
+    print("\ta. Create set using curly brackets {set}: set1 = {include below set elements here...}")
+    print("\tb. Create set using  set() function: set1 = set(<iterable>)")
+    print()
+    print("\tExamples:")
+    print("\tset2 = set([include below set elements here...]) # set with list")
+    print("\tset3 = set((include below set elements here...)) # set with tuple")
+    print('\tNote: An "iterable" is *any* object, which can be iterated over--that is, lists, tuples, or even strings.')
     print("6. Backward-engineer the following program.")
     print()
 
 
 def create_sets():
-    """creates sets in different ways and prints them, returns set2"""
-    # create empty set using set()
-    set1 = set()
-    print("Print set1 created using set() function: set1 = set():")
+    """creates sets in different ways and prints them, returns set1"""
+    print('***Note***: All three sets below print as "sets" (i.e., curly brackets), *regardless* of how they were created!')
+    print()
+
+    # create set using curly brackets
+    set1 = {2, 'test', 3.14, True}
+    print("Print set1 created using curly brackets:")
+    print('Note: Following values used: 2, "test", 3.14, True')
+    print("Note: Value sequence *used* not guaranteed!")
     print(set1)
     print()
 
-    # create set using curly braces
-    set2 = {'Ned', 'Robert', 2, 3.14, True}
-    print('Print set2 created using curly braces {} (i.e., curly brackets), "regardless" of how they were created:')
-    print("Note: \"Value added\" using 'add()' in subsequent code below...")
-    print(set2)
+    print("Print set1 type:")
+    print(type(set1))
     print()
 
     # create set from a list
-    set3 = set([True, 1, 3.14, 3, 'test'])
-    print("Print set3 created using set() function with list:")
-    print(set3)
+    set2 = set([2, 'test', 3.14, True])
+    print("Print set2 created using set() function with list:")
+    print(set2)
+    print()
+
+    print("Print set2 type:")
+    print(type(set2))
     print()
 
     # create set from a tuple
-    set4 = set((True, 1, 3.14, 3, 'test'))
-    print("Print set4 created using set() function with tuple:")
-    print(set4)
+    set3 = set((2, 'test', 3.14, True))
+    print("Print set3 created using set() function with tuple:")
+    print(set3)
     print()
 
-    return set2
-
-
-def add_to_set(set2):
-    """adds an element to set2 and prints it"""
-    print("Add an element (5) using add() method:")
-    set2.add(5)
-    print(set2)
+    print("Print set3 type:")
+    print(type(set3))
     print()
 
-    print("Display updated set2 elements:")
-    print(set2)
+    return set1
+
+
+def add_to_set(set1):
+    """adds elements to set1 using add() and update()"""
+    print("Display number of set1 elements:")
+    print(len(set1))
+    print()
+
+    # add one element
+    set1.add(5)
+    print("Add set element (5) using add() method:")
+    print(set1)
+    print()
+
+    print("Display number of set1 elements:")
+    print(len(set1))
+    print()
+
+    # add several elements at once, duplicates are ignored (True==1)
+    set1.update([1, 2, 3, 4])
+    print("Display updated set1 elements:")
+    print("Note: Updated with following values: 1, 2, 3, 4")
+    print("Note: Sets can ONLY contain unique elements! (Note: True=1, and value 2 already exist!)")
+    print(set1)
+    print()
+
+    print("Display number of set1 elements:")
+    print(len(set1))
     print()
 
 
-def set_length_demo():
-    """demonstrates set length and discard with set5 and set6"""
-    # set5 with duplicates (True==1)
-    set5 = {True, 1, 3.14, 3, 5}
-    print("Display set5 with following values: 1, 3.14, 3, True (Note: True==1, and value 3 already exist):")
-    print(set5)
+def set_length_demo(set1):
+    """demonstrates set length with discard() and remove()"""
+    set1.discard(4)
+    print("Discard 4:")
+    print(set1)
     print()
 
-    print("Length of set5:")
-    print(len(set5))
+    print("Length of set1:")
+    print(len(set1))
     print()
 
-    # discard True from set6
-    set6 = {True, 3.14, 3, 5}
-    set6.discard(True)
-    print("Removed:")
-    print(set6)
+    set1.remove('test')
+    print("Remove 'test':")
+    print(set1)
     print()
 
-    print("Length of set6:")
-    print(len(set6))
+    print("Length of set1:")
+    print(len(set1))
     print()
 
     print("Note: When deleting set element that doesn't exist, discard() ignores it, but remove() raises KeyError!")
     print()
 
 
-def set_stats():
-    """displays min, max, sum and clears set7"""
-    set7 = {3.14, 3, 5, 1}
-
-    print('Display minimum value: "min()":')
-    print(min(set7))
+def set_stats(set1):
+    """displays min, max, sum and clears set1"""
+    print("Display minimum value (Note: True=1):")
+    print(min(set1))
     print()
 
-    print('Display maximum value: "max()":')
-    print(max(set7))
+    print("Display maximum value:")
+    print(max(set1))
     print()
 
-    print('Display sum of values ("must" be numeric, to able to convert to numeric):')
-    print(sum(set7))
+    print("Display set1 elements:")
+    print(set1)
     print()
 
-    # clear set7
-    print("Clear set elements:")
-    set7.clear()
-    print(set7)
+    print("Display sum of values (*must* be numeric, or able to convert to numeric):")
+    print(sum(set1))
     print()
 
-    print("Length of set7:")
-    print(len(set7))
+    # clear set1
+    set1.clear()
+    print("Delete all set elements:")
+    print(set1)
+    print()
+
+    print("Length of set1:")
+    print(len(set1))

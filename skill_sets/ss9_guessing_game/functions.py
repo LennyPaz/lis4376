@@ -83,8 +83,14 @@ def play_game(lower, upper):
     rand_int = random.randint(lower, upper)
 
     while True:
+        # test valid int, count valid guesses only
+        try:
+            guess = int(input("\nEnter guess: "))
+        except ValueError:
+            print("Not an int! Try again.")
+            continue
+
         count += 1
-        guess = int(input("\nEnter guess: "))
 
         if guess < rand_int:
             print("Too low!")

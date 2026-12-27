@@ -8,9 +8,9 @@ def main():
     f.get_requirements()
     my_tuple = f.get_tuple()
     f.unpack_tuple(my_tuple)
-    f.parse_tuple(my_tuple)
     f.count_tuple(my_tuple)
-    f.reassign_tuple(my_tuple)
+    f.parse_tuple(my_tuple)
+    my_tuple = f.reassign_tuple(my_tuple)
     f.remove_tuple(my_tuple)
 
 
