@@ -58,7 +58,7 @@ This project demonstrates **deep learning for image classification** using a Con
 4. **Model Architecture** — `Sequential` CNN with:
    - `Conv2D(32, (3,3), padding='same', activation='relu')` with `max_norm(3)` kernel constraint
    - `Dropout(0.2)`
-   - Second `Conv2D(32, (3,3), activation='relu', padding='same')`
+   - Second `Conv2D(32, (3,3), activation='relu', padding='same')` with `max_norm(3)` kernel constraint
    - `MaxPooling2D(pool_size=(2,2))`
    - `Flatten()` → `Dense(512, activation='relu')` with `max_norm(3)` constraint
    - `Dropout(0.5)`
@@ -91,7 +91,7 @@ A separate required deliverable (20 pts) demonstrating **classification with a R
 4. **Train/Test Split** — 80/20 split with `random_state=42`.
 5. **Feature Scaling** — `StandardScaler` z-score normalization on features.
 6. **Model Training** — `RandomForestClassifier` fit on scaled features.
-7. **Evaluation** — `accuracy_score`, `confusion_matrix`, `classification_report`.
+7. **Evaluation** — `accuracy_score`, `classification_report`.
 8. **Feature Importance** — Extract and visualize the chemical attributes that most influence wine-quality classification (Alcohol and Sulphates typically dominate).
 
 ### Why Random Forest?
